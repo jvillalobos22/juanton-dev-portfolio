@@ -1,4 +1,4 @@
-# Juanton Dev Portfolio 2024
+# Juanton Dev Portfolio 2026
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
@@ -22,7 +22,7 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 ## App Architecture
 
-This application will have a simple architecture to keep costs down and showcase my AWS Cloud Certification. I have chosen to use a static export of the Next.js app so I can store in an Amazon S3 bucket. I will also use the Cloud Front CDN Service to serve this file so it will load very quickly. This is a serverless architecture and will reduce the costs of running my site.
+This application will have a simple architecture to keep costs down and showcase my AWS Cloud Certification. I have chosen to use a static export of the Next.js app so it can be stored in an Amazon S3 bucket. I will also use the Cloud Front CDN Service to serve this file with a quick load time. This is a serverless architecture and will reduce the costs of running my site.
 
 I will also use Route53 and Certificate Manager to point to the CDN and add an SSL certificate to the site.
 
@@ -41,7 +41,57 @@ This app uses Route53 to point a domain at our CloudFront CDN Service that will 
 Follow these instructions to get the nameservers:
 https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/GetInfoAboutHostedZone.html
 
-Once you have updated your nameservers, you can update the domain that will be used for the deployment by chaning it in the file `/devops/lib/devops-stack.ts`.
+Once you have updated your nameservers, you can update the domain that will be used for the deployment by configuring it in `/devops/cdk.json`.
+
+## CDK Configuration
+
+The deployment is configured via CDK Context in `/devops/cdk.json`. This allows you to customize the domain, subdomain, stack name, and build output path without modifying the stack code.
+
+### Configuration Options
+
+| Key | Description | Example |
+|-----|-------------|---------|
+| `domain` | The root domain for the site | `"juanvillalobos.me"` |
+| `subdomain` | The subdomain prefix | `"www"` |
+| `stackName` | Unique CloudFormation stack name | `"PortfolioStack"` |
+| `distPath` | Path to the build output | `"../dist"` |
+
+Example `cdk.json`:
+
+```json
+{
+  "app": "npx ts-node --prefer-ts-exts bin/devops.ts",
+  "context": {
+    "domain": "juanvillalobos.me",
+    "subdomain": "www",
+    "stackName": "PortfolioStack",
+    "distPath": "../dist"
+  }
+}
+```
+
+### CLI Overrides
+
+You can override any context value via the command line using the `-c` flag:
+
+```bash
+# Deploy to a different subdomain
+cdk deploy -c subdomain=blog -c stackName=BlogStack
+
+# Deploy to a completely different domain
+cdk deploy -c domain=example.com -c subdomain=app -c stackName=ExampleAppStack
+
+# Deploy a staging environment
+cdk deploy -c subdomain=staging -c stackName=StagingStack
+```
+
+### Important Considerations
+
+**Unique Stack Names**: Each deployment must have a unique `stackName`. If two deployments share the same stack name, they will overwrite each other's resources. Use distinct names like `PortfolioStack`, `BlogStack`, `StagingStack`, etc.
+
+**ACM Certificates**: Each stack creates its own SSL certificate for the configured domain/subdomain. This works well for a few subdomains. If you plan to deploy many subdomains under the same domain, consider using a wildcard certificate (`*.yourdomain.com`) created separately and referenced by ARN to reduce certificate management overhead.
+
+**Region Requirement**: ACM certificates used with CloudFront must be created in `us-east-1`. Ensure your deployment region is set correctly.
 
 ## Deploy the App
 
