@@ -17,7 +17,7 @@
   "context": {
     "domain": "juanvillalobos.me",
     "subdomain": "www",
-    "stackName": "PortfolioStack",
+    "stackName": "DevopsStack",
     "distPath": "../dist",
     "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
     "@aws-cdk/core:checkSecretUsage": true,

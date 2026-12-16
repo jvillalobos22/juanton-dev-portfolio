@@ -53,7 +53,7 @@ The deployment is configured via CDK Context in `/devops/cdk.json`. This allows 
 |-----|-------------|---------|
 | `domain` | The root domain for the site | `"juanvillalobos.me"` |
 | `subdomain` | The subdomain prefix | `"www"` |
-| `stackName` | Unique CloudFormation stack name | `"PortfolioStack"` |
+| `stackName` | Unique CloudFormation stack name | `"DevopsStack"` |
 | `distPath` | Path to the build output | `"../dist"` |
 
 Example `cdk.json`:
@@ -64,7 +64,7 @@ Example `cdk.json`:
   "context": {
     "domain": "juanvillalobos.me",
     "subdomain": "www",
-    "stackName": "PortfolioStack",
+    "stackName": "DevopsStack",
     "distPath": "../dist"
   }
 }
@@ -87,7 +87,7 @@ cdk deploy -c subdomain=staging -c stackName=StagingStack
 
 ### Important Considerations
 
-**Unique Stack Names**: Each deployment must have a unique `stackName`. If two deployments share the same stack name, they will overwrite each other's resources. Use distinct names like `PortfolioStack`, `BlogStack`, `StagingStack`, etc.
+**Unique Stack Names**: Each deployment must have a unique `stackName`. If two deployments share the same stack name, they will overwrite each other's resources. Use distinct names like `DevopsStack` (the live site), `BlogStack`, `StagingStack`, etc.
 
 **ACM Certificates**: Each stack creates its own SSL certificate for the configured domain/subdomain. This works well for a few subdomains. If you plan to deploy many subdomains under the same domain, consider using a wildcard certificate (`*.yourdomain.com`) created separately and referenced by ARN to reduce certificate management overhead.
 
