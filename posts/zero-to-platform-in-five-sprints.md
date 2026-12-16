@@ -30,7 +30,7 @@ caseStudy:
 
 ## The Challenge
 
-A state healthcare agency needed two new systems: a provider data hub to serve as the single source of truth, and a gateway for identity, delegated administration and single sign-on. When I joined, there was early business analysis and a few design thinking workshops. There were no user stories, no architecture diagrams and no code.
+A state healthcare agency was starting a net new project: two systems built from scratch, a data platform and a web application. When I joined, there was early business analysis and a few design thinking workshops. There were no user stories, no architecture diagrams and no code.
 
 This squad was also one of the first in the program allowed to use agentic AI tools. On my previous team, client data rules had kept those tools out entirely. The opportunity was clear, and so was the pressure: the deadlines were real, and nobody had a playbook yet.
 
@@ -48,7 +48,7 @@ We built the entire development environment on our own cloud and source control,
 
 ### 3. Learn a new tool with an agent as a pair
 
-Neither my co-lead nor I had used Terraform before. Working with an AI coding agent, we built a Terraform repository that provisions the full cloud environment: **about 1.5 weeks for the data hub on OpenShift and about 1 week for the gateway**, with its React and Node application and containerized SQL database. I estimate the same result would have taken 1 to 2 months without agents, mostly spent learning the tool from scratch.
+Neither my co-lead nor I had used Terraform before. Working with an AI coding agent, we built a Terraform repository that provisions the full cloud environment: **about 1.5 weeks for the data platform on OpenShift and about 1 week for the web application**, with its React and Node stack and containerized SQL database. I estimate the same result would have taken 1 to 2 months without agents, mostly spent learning the tool from scratch.
 
 ### 4. Make good practice inherited, not optional
 
@@ -70,13 +70,13 @@ Contract delays held up hiring for weeks. When the team finally arrived, the sco
 ## Results
 
 - **Five sprints** from an empty backlog to a live development environment
-- A place for developers to start the real work of building and delivering each MVP: the data hub running on OpenShift and the gateway infrastructure fully defined in Terraform
-- First API delivered to system integration testing, meeting an early goal for the client's provider enrollment transition
+- A place for developers to start the real work of building and delivering each MVP: the data platform running on OpenShift and the web application's infrastructure fully defined in Terraform
+- First API delivered to system integration testing, meeting an early client milestone
 - **About 21 MVP statements** agreed by the team in one inception
 - Backlog setup **about 3x faster**, and infrastructure in **weeks instead of months**
 - Team doubled from **3 to 6 developers**, all working from shared agentic standards
 - Agentic skills adopted by non-technical teammates as well as engineers
-- Positive feedback from the client's product owner as gateway demos begin
+- Positive feedback from the client's product owner as demos begin
 
 ## What I Learned
 

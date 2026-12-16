@@ -76,7 +76,7 @@ work:
   featured:
     label: "Flagship case study"
     title: "Zero to Platform in Five Sprints"
-    summary: "A new squad, an empty backlog and real deadlines. How I made agentic development the team's default and got a data hub and gateway platform live in five sprints."
+    summary: "A new squad, an empty backlog and real deadlines. How I made agentic development the team's default and got a new data platform and web application live in five sprints."
     href: "/blog/zero-to-platform-in-five-sprints"
     tags:
       - "Agentic Workflows"
@@ -91,6 +91,16 @@ work:
         label: "Developers, on shared standards"
       - value: "1st API"
         label: "Delivered to integration testing"
+  lab:
+    label: "Lab"
+    title: "Page Builder Lab"
+    summary: "A small page builder on Contentful and Next.js. Editors put pages together from typed blocks, and the site ships them as static HTML in English and Spanish, with Core Web Vitals budgets."
+    href: "https://diofnk82bfv3a.cloudfront.net/lab/"
+    linkText: "Open the lab"
+    tags:
+      - "Contentful"
+      - "Next.js"
+      - "i18n"
 
 blog:
   sectionNum: "04"

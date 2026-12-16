@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const ProjectsPage = () => {
   const projects = getListOfProjects();
-  const featured = getHomeContent().data.work.featured;
+  const { featured, lab } = getHomeContent().data.work;
   const sortedProjects = projects.sort((a, b) => {
     const aDate = new Date(getProjectContent(a.replace(".md", "")).data.date);
     const bDate = new Date(getProjectContent(b.replace(".md", "")).data.date);
@@ -83,6 +83,47 @@ const ProjectsPage = () => {
               ))}
             </div>
           </Link>
+        </section>
+      )}
+
+      {/* Lab */}
+      {lab && (
+        <section className={styles.lab}>
+          <a
+            href={lab.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.labCard}
+          >
+            <div className={styles.labText}>
+              <span className={styles.labLabel}>{lab.label}</span>
+              <h2 className={styles.labTitle}>{lab.title}</h2>
+              <p className={styles.labSummary}>{lab.summary}</p>
+            </div>
+            <div className={styles.labMeta}>
+              <div className={styles.projectTags}>
+                {lab.tags.map((tag) => (
+                  <span key={tag} className={styles.projectTag}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <span className={styles.labLink}>
+                {lab.linkText}
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </span>
+            </div>
+          </a>
         </section>
       )}
 

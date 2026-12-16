@@ -120,7 +120,7 @@ cta:
 
 ## The Journey
 
-I started in 2014 building responsive websites for small businesses. In 2018 I joined IBM, where I spent four years building products like a real-time clinical grading platform, a bilingual chatbot and a blockchain API. Since 2022 I've led squads in public-sector healthcare. First I helped rebuild a state's public Medicaid website and provider portal around a shared design system. Now I lead a new squad building a provider data hub and gateway, with AI agents in the workflow from day one.
+I started in 2014 building responsive websites for small businesses. In 2018 I joined IBM, where I spent four years building products like a real-time clinical grading platform, a bilingual chatbot and a blockchain API. Since 2022 I've led squads in public-sector healthcare. First I helped rebuild a state's public Medicaid website and provider portal around a shared design system. Now I lead a new squad building a data platform and web application from scratch, with AI agents in the workflow from day one.
 
 ## Now: Development Lead, IBM Consulting
 
