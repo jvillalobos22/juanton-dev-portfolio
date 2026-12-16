@@ -22,8 +22,8 @@ const sources: INode[] = [
 ];
 
 const services: INode[] = [
-  { name: "data-hub", sub: "running on OpenShift", y: 56 },
-  { name: "gateway", sub: "infra in Terraform", y: 182 },
+  { name: "data-platform", sub: "running on OpenShift", y: 56 },
+  { name: "web-app", sub: "infra in Terraform", y: 182 },
   { name: "first-api", sub: "delivered to SIT", y: 308 },
 ];
 
@@ -59,7 +59,8 @@ const InheritanceDiagram = () => {
         <desc id="inheritance-desc">
           Shared skills, team standards and architecture decision records flow
           into a single template repository. Every service is built from that
-          template: a data hub running on OpenShift, a gateway defined in
+          template: a data platform running on OpenShift, a web application
+          defined in
           Terraform, and a first API delivered to system integration testing.
         </desc>
 

@@ -76,7 +76,7 @@ work:
   featured:
     label: "Flagship case study"
     title: "Zero to Platform in Five Sprints"
-    summary: "A new squad, an empty backlog and real deadlines. How I made agentic development the team's default and got a data hub and gateway platform live in five sprints."
+    summary: "A new squad, an empty backlog and real deadlines. How I made agentic development the team's default and got a new data platform and web application live in five sprints."
     href: "/blog/zero-to-platform-in-five-sprints"
     tags:
       - "Agentic Workflows"
