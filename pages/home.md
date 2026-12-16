@@ -91,6 +91,16 @@ work:
         label: "Developers, on shared standards"
       - value: "1st API"
         label: "Delivered to integration testing"
+  lab:
+    label: "Lab"
+    title: "Page Builder Lab"
+    summary: "A small page builder on Contentful and Next.js. Editors put pages together from typed blocks, and the site ships them as static HTML in English and Spanish, with Core Web Vitals budgets."
+    href: "https://diofnk82bfv3a.cloudfront.net/lab/"
+    linkText: "Open the lab"
+    tags:
+      - "Contentful"
+      - "Next.js"
+      - "i18n"
 
 blog:
   sectionNum: "04"

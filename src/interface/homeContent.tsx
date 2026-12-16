@@ -65,12 +65,22 @@ export interface IFeaturedWork {
   results: IProofItem[];
 }
 
+export interface ILabLink {
+  label: string;
+  title: string;
+  summary: string;
+  href: string;
+  linkText: string;
+  tags: string[];
+}
+
 export interface IWorkContent {
   sectionNum: string;
   sectionTitle: string;
   ctaText: string;
   emptyStateMessage: string;
   featured?: IFeaturedWork;
+  lab?: ILabLink;
 }
 
 export interface IBlogContent {
