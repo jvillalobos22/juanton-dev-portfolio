@@ -8,6 +8,16 @@ const SiteFooter = () => {
         <span className={styles.footerCopy}>
           © {new Date().getFullYear()} Juan Villalobos
         </span>
+        <span className={styles.footerBuilt}>
+          Rebuilt with Claude Code + Orca ·{" "}
+          <a
+            href="https://github.com/jvillalobos22/juanton-dev-portfolio"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            See the source
+          </a>
+        </span>
       </div>
     </footer>
   );

@@ -27,8 +27,6 @@ export interface IValueProp {
 
 export interface ISkillItem {
   name: string;
-  level: string;
-  years: string;
 }
 
 export interface ISkillCategory {
@@ -36,12 +34,7 @@ export interface ISkillCategory {
   items: ISkillItem[];
 }
 
-export interface ISkills {
-  frontend: ISkillCategory;
-  backend: ISkillCategory;
-  design: ISkillCategory;
-  infrastructure: ISkillCategory;
-}
+export type ISkills = Record<string, ISkillCategory>;
 
 export interface IMetric {
   value: string;

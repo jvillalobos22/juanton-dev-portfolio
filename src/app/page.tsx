@@ -9,15 +9,23 @@ import {
 import HomeContent from "./HomeContent";
 
 export const metadata: Metadata = {
-  title: "Juan Villalobos — Frontend Developer",
+  title: "Juan Villalobos — Agentic Engineer",
   description:
-    "Building interfaces that matter. Frontend developer specializing in React, TypeScript, and modern web experiences.",
+    "Staff-level engineering lead building AI-native, agentic development workflows. I take teams from zero to platform and turn what works into standards every engineer inherits. Full stack: React, Node, Terraform, cloud.",
 };
 
 const Home = () => {
   // Get latest posts and projects for featured section
   const postFiles = getListOfPosts().slice(0, 2);
-  const projectFiles = getListOfProjects().slice(0, 4);
+  // Newest projects first; the flagship case study is featured separately
+  const projectFiles = getListOfProjects()
+    .map((file) => ({
+      file,
+      date: new Date(getProjectContent(file.replace(".md", "")).data.date),
+    }))
+    .sort((a, b) => b.date.getTime() - a.date.getTime())
+    .slice(0, 2)
+    .map(({ file }) => file);
 
   const posts = postFiles.map((post) => {
     const slug = post.replace(".md", "");

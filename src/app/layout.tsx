@@ -3,8 +3,9 @@ import { spaceGrotesk, sourceSerif, jetbrainsMono } from "./font";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Juan Villalobos — Frontend Developer",
-  description: "Building interfaces that matter. Frontend developer specializing in React, TypeScript, and modern web experiences.",
+  title: "Juan Villalobos — Agentic Engineer",
+  description:
+    "Staff-level engineering lead building AI-native, agentic development workflows. Full stack: React, Node, Terraform, cloud.",
 };
 
 export default function RootLayout({

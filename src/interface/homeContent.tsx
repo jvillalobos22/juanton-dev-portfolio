@@ -1,25 +1,28 @@
-export interface IHeroCoordinates {
-  latitude: string;
-  longitude: string;
-}
-
 export interface IHeroPosition {
   label: string;
   text: string;
 }
 
-export interface IHeroImage {
-  src: string;
-  alt: string;
+export interface ICtaLink {
+  text: string;
+  href: string;
+}
+
+export interface IProofItem {
+  value: string;
+  label: string;
+  note?: string;
 }
 
 export interface IHeroContent {
   roleLabel: string;
   titleLines: string[];
   subtitle: string;
-  coordinates: IHeroCoordinates;
+  primaryCta: ICtaLink;
+  secondaryCta: ICtaLink;
   currentPosition: IHeroPosition;
-  heroImage: IHeroImage;
+  location: string;
+  proof: IProofItem[];
 }
 
 export interface IStat {
@@ -35,11 +38,39 @@ export interface IAboutContent {
   stats: IStat[];
 }
 
+export interface IWorkflowStep {
+  name: string;
+  description: string;
+}
+
+export interface IHowIWorkContent {
+  sectionNum: string;
+  sectionTitle: string;
+  heading: string;
+  intro: string;
+  steps: IWorkflowStep[];
+  lightFlow: string;
+  beliefs: string[];
+  repoNote: string;
+  repoLinkText: string;
+  repoUrl: string;
+}
+
+export interface IFeaturedWork {
+  label: string;
+  title: string;
+  summary: string;
+  href: string;
+  tags: string[];
+  results: IProofItem[];
+}
+
 export interface IWorkContent {
   sectionNum: string;
   sectionTitle: string;
   ctaText: string;
   emptyStateMessage: string;
+  featured?: IFeaturedWork;
 }
 
 export interface IBlogContent {
@@ -62,12 +93,16 @@ export interface IContactContent {
   description: string;
   ctaText: string;
   email: string;
+  builtWith?: string;
+  builtWithLinkText?: string;
+  builtWithUrl?: string;
   socialLinks: ISocialLink[];
 }
 
 export interface IHomeContent {
   hero: IHeroContent;
   about: IAboutContent;
+  howIWork: IHowIWorkContent;
   work: IWorkContent;
   blog: IBlogContent;
   contact: IContactContent;

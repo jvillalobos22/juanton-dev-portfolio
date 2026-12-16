@@ -9,7 +9,7 @@ import styles from "./blog.module.scss";
 export const metadata: Metadata = {
   title: "Blog — Juan Villalobos",
   description:
-    "Writing on frontend architecture, design systems, team leadership, and building AI-enhanced products. Lessons from a decade of engineering.",
+    "Case studies and writing on agentic engineering, shared standards, team leadership and building inside regulated environments.",
 };
 
 const BlogPage = () => {
@@ -33,8 +33,9 @@ const BlogPage = () => {
             <span className={styles.accent}>.</span>
           </h1>
           <p className={styles.heroSubtitle}>
-            Lessons from a decade of building enterprise systems—on
-            architecture, leadership, and what it takes to scale teams.
+            Case studies and lessons on building with AI agents, scaling
+            teams through shared standards, and shipping in regulated
+            environments.
           </p>
         </div>
       </section>

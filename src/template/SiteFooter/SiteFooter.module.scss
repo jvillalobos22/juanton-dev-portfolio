@@ -8,6 +8,7 @@
   margin: 0 auto;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1.5rem;
 }
 
@@ -28,4 +29,25 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--muted);
+}
+
+.footerBuilt {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+
+  a {
+    color: var(--foreground);
+    border-bottom: 1px solid var(--accent);
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  @media (max-width: 640px) {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
 }

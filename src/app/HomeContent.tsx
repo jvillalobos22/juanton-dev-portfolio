@@ -1,11 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import InheritanceDiagram from "@/components/molecules/InheritanceDiagram/InheritanceDiagram";
 import Link from "next/link";
 import SiteNavigation from "@/template/SiteNavigation/SiteNavigation";
 import styles from "./home.module.scss";
 import { IHomeContent } from "@/interface/homeContent";
+import { useSectionScroll } from "@/utils/useSectionScroll";
+import { isFeatureEnabled } from "@/config/featureFlags";
+
+const snapScroll = isFeatureEnabled("sectionSnapScroll");
 
 interface ProjectData {
   slug: string;
@@ -30,10 +35,18 @@ interface HomeContentProps {
 
 const HomeContent = ({ projects, posts, content }: HomeContentProps) => {
   const [currentSection, setCurrentSection] = useState(0);
-  const [showScrollButton, setShowScrollButton] = useState(true);
+  const pageRef = useRef<HTMLDivElement>(null);
 
-  // Handle body scroll lock for snap scrolling on non-mobile
+  useSectionScroll(pageRef, {
+    enabled: snapScroll,
+    sectionSelector: "[data-section]",
+    minWidth: 768,
+  });
+
+  // Section scrolling uses .page as the scroller, so lock the body on desktop
   useEffect(() => {
+    if (!snapScroll) return;
+
     const checkMobile = () => {
       const mobile = window.innerWidth <= 768;
 
@@ -67,7 +80,9 @@ const HomeContent = ({ projects, posts, content }: HomeContentProps) => {
           }
         });
       },
-      { threshold: 0.5 },
+      // Active = the section crossing the middle of the screen. A ratio
+      // threshold would never fire for sections taller than the screen.
+      { rootMargin: "-50% 0px -50% 0px", threshold: 0 },
     );
 
     document.querySelectorAll("[data-section]").forEach((section) => {
@@ -77,27 +92,16 @@ const HomeContent = ({ projects, posts, content }: HomeContentProps) => {
     return () => observer.disconnect();
   }, []);
 
-  // Hide scroll button after user scrolls past the first section
-  useEffect(() => {
-    if (currentSection > 0) {
-      setShowScrollButton(false);
-    }
-  }, [currentSection]);
-
-  const handleScrollClick = () => {
-    document
-      .querySelector('[data-section="1"]')
-      ?.scrollIntoView({ behavior: "smooth" });
-    setShowScrollButton(false);
-  };
-
   return (
-    <div className={styles.page}>
+    <div
+      className={`${styles.page} ${snapScroll ? styles.snapScroll : ""}`}
+      ref={pageRef}
+    >
       <SiteNavigation />
 
       {/* Section Indicators */}
       <div className={styles.indicators}>
-        {[0, 1, 2, 3, 4].map((index) => (
+        {[0, 1, 2, 3, 4, 5].map((index) => (
           <button
             key={index}
             className={`${styles.indicator} ${currentSection === index ? styles.indicatorActive : ""}`}
@@ -128,75 +132,84 @@ const HomeContent = ({ projects, posts, content }: HomeContentProps) => {
               ))}
             </h1>
             <p className={styles.heroSubtitle}>{content.hero.subtitle}</p>
-          </div>
-          {/* Hero Image */}
-          <div className={styles.heroImage}>
-            {/* Location Badge */}
-            <div className={styles.heroImageFrame}>
-              <Image
-                src={content.hero.heroImage.src}
-                alt={content.hero.heroImage.alt}
-                width={500}
-                height={500}
-                priority
-                className={styles.heroPhoto}
-              />
-            </div>
-            <div className={styles.heroImageCaption}>
-              <span className={styles.captionLabel}>
-                {content.hero.currentPosition.label}
-              </span>
-              <span className={styles.captionText}>
-                {content.hero.currentPosition.text}
-              </span>
-            </div>
-            <div className={styles.locationBadge}>
-              <svg
-                className={styles.locationIcon}
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
+            <div className={styles.heroActions}>
+              <Link
+                href={content.hero.primaryCta.href}
+                className={styles.heroPrimary}
               >
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <div className={styles.locationText}>
-                <span className={styles.locationName}>
-                  San Francisco Bay Area
+                {content.hero.primaryCta.text}
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </Link>
+              <a
+                href={content.hero.secondaryCta.href}
+                className={styles.heroSecondary}
+                onClick={(event) => {
+                  event.preventDefault();
+                  document
+                    .querySelector('[data-section="2"]')
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }}
+              >
+                {content.hero.secondaryCta.text}
+              </a>
+            </div>
+          </div>
+          {/* Hero Visual */}
+          <div className={styles.heroVisual}>
+            <InheritanceDiagram />
+            <div className={styles.heroVisualMeta}>
+              <div className={styles.heroImageCaption}>
+                <span className={styles.captionLabel}>
+                  {content.hero.currentPosition.label}
                 </span>
-                {/* <span className={styles.locationCoords}>
-                  {content.hero.coordinates.latitude} /{" "}
-                  {content.hero.coordinates.longitude}
-                </span> */}
+                <span className={styles.captionText}>
+                  {content.hero.currentPosition.text}
+                </span>
+              </div>
+              <div className={styles.locationBadge}>
+                <svg
+                  className={styles.locationIcon}
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span className={styles.locationName}>
+                  {content.hero.location}
+                </span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Scroll Button */}
-        {showScrollButton && (
-          <button
-            className={styles.scrollButton}
-            onClick={handleScrollClick}
-            aria-label="Scroll down to see more content"
-          >
-            <span className={styles.scrollButtonText}>Scroll Down</span>
-            <svg
-              className={styles.scrollButtonIcon}
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <path d="M12 5v14M19 12l-7 7-7-7" />
-            </svg>
-          </button>
-        )}
+        {/* Proof Strip */}
+        <ul className={styles.proofStrip} aria-label="Results">
+          {content.hero.proof.map((item) => (
+            <li key={item.label} className={styles.proofItem}>
+              <span className={styles.proofValue}>{item.value}</span>
+              <span className={styles.proofLabel}>{item.label}</span>
+              {item.note && (
+                <span className={styles.proofNote}>{item.note}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+
       </section>
 
       {/* About Section */}
@@ -225,8 +238,76 @@ const HomeContent = ({ projects, posts, content }: HomeContentProps) => {
         </div>
       </section>
 
+      {/* How I Work Section */}
+      <section
+        className={styles.howIWork}
+        data-section="2"
+        id="how-i-work"
+      >
+        <div className={styles.howInner}>
+          <div className={styles.howHeader}>
+            <div className={styles.workLabel}>
+              <span className={styles.sectionNum}>
+                {content.howIWork.sectionNum}
+              </span>
+              <span className={styles.sectionTitle}>
+                {content.howIWork.sectionTitle}
+              </span>
+            </div>
+            <h2 className={styles.howHeading}>{content.howIWork.heading}</h2>
+            <p className={styles.howIntro}>{content.howIWork.intro}</p>
+          </div>
+
+          <ol className={styles.flow}>
+            {content.howIWork.steps.map((step, index) => (
+              <li key={step.name} className={styles.flowStep}>
+                <span className={styles.flowNum}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className={styles.flowName}>{step.name}</h3>
+                <p className={styles.flowDesc}>{step.description}</p>
+              </li>
+            ))}
+          </ol>
+          <p className={styles.lightFlow}>{content.howIWork.lightFlow}</p>
+
+          <div className={styles.howFooter}>
+            <ul className={styles.beliefs}>
+              {content.howIWork.beliefs.map((belief) => (
+                <li key={belief} className={styles.belief}>
+                  {belief}
+                </li>
+              ))}
+            </ul>
+            <div className={styles.repoCard}>
+              <span className={styles.repoNote}>
+                {content.howIWork.repoNote}
+              </span>
+              <a
+                href={content.howIWork.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.workLink}
+              >
+                {content.howIWork.repoLinkText}
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Featured Work Section */}
-      <section className={styles.work} data-section="2">
+      <section className={styles.work} data-section="3">
         <div className={styles.workInner}>
           <div className={styles.workHeader}>
             <div className={styles.workLabel}>
@@ -253,6 +334,43 @@ const HomeContent = ({ projects, posts, content }: HomeContentProps) => {
           </div>
 
           <div className={styles.workGrid}>
+            {content.work.featured && (
+              <Link
+                href={content.work.featured.href}
+                className={`${styles.workCard} ${styles.featuredCard}`}
+              >
+                <div className={styles.featuredContent}>
+                  <span className={styles.featuredLabel}>
+                    {content.work.featured.label}
+                  </span>
+                  <h3 className={styles.featuredTitle}>
+                    {content.work.featured.title}
+                  </h3>
+                  <p className={styles.workCardDesc}>
+                    {content.work.featured.summary}
+                  </p>
+                  <div className={styles.featuredResults}>
+                    {content.work.featured.results.map((result) => (
+                      <div key={result.label} className={styles.featuredResult}>
+                        <span className={styles.featuredResultValue}>
+                          {result.value}
+                        </span>
+                        <span className={styles.featuredResultLabel}>
+                          {result.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className={styles.workCardTags}>
+                    {content.work.featured.tags.map((tag) => (
+                      <span key={tag} className={styles.workCardTag}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </Link>
+            )}
             {projects.length > 0 ? (
               projects.map((project, index) => (
                 <Link
@@ -261,7 +379,7 @@ const HomeContent = ({ projects, posts, content }: HomeContentProps) => {
                   className={styles.workCard}
                 >
                   <div className={styles.workCardNum}>
-                    {String(index + 1).padStart(2, "0")}
+                    {String(index + (content.work.featured ? 2 : 1)).padStart(2, "0")}
                   </div>
                   {project.banner && (
                     <div className={styles.workCardImage}>
@@ -297,7 +415,7 @@ const HomeContent = ({ projects, posts, content }: HomeContentProps) => {
       </section>
 
       {/* Blog Section */}
-      <section className={styles.blog} data-section="3">
+      <section className={styles.blog} data-section="4">
         <div className={styles.blogInner}>
           <div className={styles.blogHeader}>
             <div className={styles.blogLabel}>
@@ -363,7 +481,7 @@ const HomeContent = ({ projects, posts, content }: HomeContentProps) => {
       </section>
 
       {/* Contact Section */}
-      <section className={styles.contact} data-section="4">
+      <section className={styles.contact} data-section="5">
         <div className={styles.contactContent}>
           <div className={styles.contactLabel}>
             <span className={styles.sectionNum}>
@@ -442,6 +560,18 @@ const HomeContent = ({ projects, posts, content }: HomeContentProps) => {
               ))}
             </div>
           </div>
+          {content.contact.builtWith && content.contact.builtWithUrl && (
+            <p className={styles.builtWith}>
+              {content.contact.builtWith}{" "}
+              <a
+                href={content.contact.builtWithUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {content.contact.builtWithLinkText}
+              </a>
+            </p>
+          )}
         </div>
       </section>
     </div>

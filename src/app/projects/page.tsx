@@ -1,4 +1,8 @@
-import { getListOfProjects, getProjectContent } from "@/utils/contentHelper";
+import {
+  getListOfProjects,
+  getProjectContent,
+  getHomeContent,
+} from "@/utils/contentHelper";
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -9,11 +13,12 @@ import styles from "./projects.module.scss";
 export const metadata: Metadata = {
   title: "Projects — Juan Villalobos",
   description:
-    "Enterprise systems, design architectures, and AI-powered solutions. A decade of building software that scales teams and serves millions.",
+    "Platforms, design systems and agentic engineering work. Case studies from 12+ years of building software that scales teams.",
 };
 
 const ProjectsPage = () => {
   const projects = getListOfProjects();
+  const featured = getHomeContent().data.work.featured;
   const sortedProjects = projects.sort((a, b) => {
     const aDate = new Date(getProjectContent(a.replace(".md", "")).data.date);
     const bDate = new Date(getProjectContent(b.replace(".md", "")).data.date);
@@ -39,11 +44,47 @@ const ProjectsPage = () => {
             <span className={styles.accent}>.</span>
           </h1>
           <p className={styles.heroSubtitle}>
-            Enterprise platforms, design systems, and AI-powered solutions. Each
-            project represents systems thinking at scale.
+            Platforms built with AI agents, design systems that 40+ engineers
+            rely on, and the projects that got me here.
           </p>
         </div>
       </section>
+
+      {/* Flagship Case Study */}
+      {featured && (
+        <section className={styles.featured}>
+          <Link href={featured.href} className={styles.featuredCard}>
+            <div className={styles.featuredText}>
+              <span className={styles.featuredLabel}>{featured.label}</span>
+              <h2 className={styles.featuredTitle}>{featured.title}</h2>
+              <p className={styles.featuredSummary}>{featured.summary}</p>
+              <span className={styles.featuredLink}>
+                Read the case study
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </span>
+            </div>
+            <div className={styles.featuredResults}>
+              {featured.results.map((result) => (
+                <div key={result.label} className={styles.featuredResult}>
+                  <span className={styles.featuredValue}>{result.value}</span>
+                  <span className={styles.featuredResultLabel}>
+                    {result.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </Link>
+        </section>
+      )}
 
       {/* Projects Grid */}
       <section className={styles.projects}>

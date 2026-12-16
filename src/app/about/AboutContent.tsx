@@ -80,6 +80,16 @@ const AboutContent = ({ content }: AboutContentProps) => {
             {content.valueProps.map((prop, index) => (
               <div key={index} className={styles.valueCard}>
                 <div className={styles.valueIcon}>
+                  {prop.icon === "agents" && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                      <path d="M4 4h6v6H4zM14 14h6v6h-6zM14 4h6v6h-6zM7 10v4a3 3 0 003 3h4M17 10v4" />
+                    </svg>
+                  )}
+                  {prop.icon === "rocket" && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                      <path d="M5 19l3-1 8-8a4 4 0 00-6-6l-8 8-1 3M14 4l6 6M9 15l-4 4M4.5 13.5l6 6" />
+                    </svg>
+                  )}
                   {prop.icon === "bridge" && (
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                       <path d="M4 21V14M20 21V14M2 14h20M4 14c0-4 4-8 8-8s8 4 8 8" />
@@ -114,7 +124,7 @@ const AboutContent = ({ content }: AboutContentProps) => {
         <div className={styles.skillsInner}>
           <div className={styles.sectionLabel}>
             <span className={styles.sectionNum}>02</span>
-            <span className={styles.sectionTitle}>Technical Skills</span>
+            <span className={styles.sectionTitle}>What I Work With</span>
           </div>
 
           <div className={styles.skillsGrid}>
@@ -125,12 +135,6 @@ const AboutContent = ({ content }: AboutContentProps) => {
                   {category.items.map((skill: ISkillItem, index: number) => (
                     <div key={index} className={styles.skillItem}>
                       <span className={styles.skillName}>{skill.name}</span>
-                      <span className={styles.skillMeta}>
-                        <span className={styles.skillYears}>{skill.years}</span>
-                        <span className={`${styles.skillLevel} ${styles[`level${skill.level}`]}`}>
-                          {skill.level}
-                        </span>
-                      </span>
                     </div>
                   ))}
                 </div>
