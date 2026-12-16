@@ -113,7 +113,7 @@ const SiteNavigation = () => {
             </Link>
             <div className={styles.mobileCoords}>
               <span className={styles.label}>Location</span>
-              <span>San Francisco, CA</span>
+              <span>San Francisco Bay Area</span>
             </div>
           </div>
         </div>

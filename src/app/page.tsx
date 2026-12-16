@@ -11,7 +11,7 @@ import HomeContent from "./HomeContent";
 export const metadata: Metadata = {
   title: "Juan Villalobos — Agentic Engineer",
   description:
-    "Staff-level engineering lead building AI-native, agentic development workflows. I take teams from zero to platform and turn what works into standards every engineer inherits. Full stack: React, Node, Terraform, cloud.",
+    "Engineering lead who makes AI agents part of how teams build. My last squad went from an empty backlog to a live cloud platform in five sprints. Full stack: React, Node, Terraform, cloud.",
 };
 
 const Home = () => {

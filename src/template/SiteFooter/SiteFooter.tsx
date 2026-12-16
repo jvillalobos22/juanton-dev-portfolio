@@ -9,13 +9,13 @@ const SiteFooter = () => {
           © {new Date().getFullYear()} Juan Villalobos
         </span>
         <span className={styles.footerBuilt}>
-          Rebuilt with Claude Code + Orca ·{" "}
+          Built with Claude Code and Orca ·{" "}
           <a
             href="https://github.com/jvillalobos22/juanton-dev-portfolio"
             target="_blank"
             rel="noopener noreferrer"
           >
-            See the source
+            View the source
           </a>
         </span>
       </div>

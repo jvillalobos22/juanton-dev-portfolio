@@ -13,7 +13,7 @@ import styles from "./projects.module.scss";
 export const metadata: Metadata = {
   title: "Projects — Juan Villalobos",
   description:
-    "Platforms, design systems and agentic engineering work. Case studies from 12+ years of building software that scales teams.",
+    "A platform built with AI agents from day one, design systems 40+ engineers build on, and 12+ years of enterprise work in healthcare and beyond.",
 };
 
 const ProjectsPage = () => {
@@ -44,8 +44,8 @@ const ProjectsPage = () => {
             <span className={styles.accent}>.</span>
           </h1>
           <p className={styles.heroSubtitle}>
-            Platforms built with AI agents, design systems that 40+ engineers
-            rely on, and the projects that got me here.
+            A platform built with AI agents from day one, design systems that
+            40+ engineers build on, and the earlier work that led here.
           </p>
         </div>
       </section>
@@ -161,7 +161,7 @@ const ProjectsPage = () => {
           </div>
         ) : (
           <div className={styles.emptyState}>
-            <p>Projects coming soon. Check back later!</p>
+            <p>Projects coming soon.</p>
           </div>
         )}
       </section>

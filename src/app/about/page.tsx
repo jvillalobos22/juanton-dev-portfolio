@@ -5,7 +5,7 @@ import AboutContent from "./AboutContent";
 export const metadata: Metadata = {
   title: "About — Juan Villalobos",
   description:
-    "Agentic Engineer and engineering lead with 12+ years building enterprise systems. I lead full-stack teams that build with AI agents and turn what works into standards every engineer inherits.",
+    "Agentic Engineer and engineering lead with 12+ years building enterprise software. I lead full-stack teams that build with AI agents, and I turn what works into skills and standards every engineer inherits.",
 };
 
 const AboutPage = () => {
