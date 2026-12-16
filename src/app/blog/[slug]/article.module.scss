@@ -59,6 +59,116 @@
   color: var(--muted);
 }
 
+.metaType {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+/* Case Study At a Glance */
+.glance {
+  padding: 0 2rem;
+  margin-bottom: 3rem;
+
+  @media (max-width: 768px) {
+    padding: 0 1.5rem;
+  }
+}
+
+.glanceInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 2px solid var(--foreground);
+  box-shadow: 6px 6px 0 var(--accent);
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.glanceFacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+  padding: 1.75rem;
+  border-right: 2px solid var(--foreground);
+
+  @media (max-width: 900px) {
+    border-right: none;
+    border-bottom: 2px solid var(--foreground);
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+
+  dt {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  dd {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+}
+
+.glanceResults {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--foreground);
+  color: var(--background);
+
+  @media (prefers-color-scheme: dark) {
+    background: var(--stone);
+    color: var(--foreground);
+  }
+}
+
+.glanceResult {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+
+  &:nth-child(odd) {
+    border-right: 1px solid rgba(128, 128, 128, 0.35);
+  }
+
+  &:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+}
+
+.glanceValue {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.glanceLabel {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
 .title {
   font-family: var(--font-display);
   font-size: clamp(2.5rem, 6vw, 4rem);

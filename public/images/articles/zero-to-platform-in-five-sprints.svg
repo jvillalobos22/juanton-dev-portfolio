@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="t d">
+  <title id="t">Zero to platform in five sprints</title>
+  <desc id="d">An empty backlog moves through five sprints to a live platform: a data hub on OpenShift, gateway infrastructure in Terraform, a first API in system integration testing, and six developers on shared agentic standards.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#0d0d0d" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+      .display { font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#fafaf8"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="100" y="130" class="mono" font-size="22" letter-spacing="5" fill="#ff4d2a">CASE STUDY / 2026</text>
+  <text x="100" y="215" class="display" font-size="76" font-weight="700" fill="#0d0d0d" letter-spacing="-2">Zero to platform in five sprints<tspan fill="#ff4d2a">.</tspan></text>
+
+  <!-- Rail -->
+  <line x1="390" y1="540" x2="1060" y2="540" stroke="#0d0d0d" stroke-width="3"/>
+
+  <!-- Start: empty backlog -->
+  <rect x="100" y="440" width="290" height="200" fill="#fafaf8" stroke="#0d0d0d" stroke-width="3" stroke-dasharray="12 10"/>
+  <text x="130" y="495" class="mono" font-size="18" letter-spacing="3" fill="#7d7974">START</text>
+  <text x="130" y="550" class="display" font-size="38" font-weight="700" fill="#0d0d0d">Empty</text>
+  <text x="130" y="595" class="display" font-size="38" font-weight="700" fill="#0d0d0d">backlog</text>
+
+  <!-- Five sprints, filling up -->
+  <g class="mono" font-size="22" font-weight="600" text-anchor="middle">
+    <rect x="430" y="490" width="100" height="100" fill="#fafaf8" stroke="#0d0d0d" stroke-width="3"/>
+    <rect x="430" y="570" width="100" height="20" fill="#ff4d2a"/>
+    <text x="480" y="548" fill="#0d0d0d">S1</text>
+
+    <rect x="560" y="490" width="100" height="100" fill="#fafaf8" stroke="#0d0d0d" stroke-width="3"/>
+    <rect x="560" y="550" width="100" height="40" fill="#ff4d2a"/>
+    <text x="610" y="530" fill="#0d0d0d">S2</text>
+
+    <rect x="690" y="490" width="100" height="100" fill="#fafaf8" stroke="#0d0d0d" stroke-width="3"/>
+    <rect x="690" y="530" width="100" height="60" fill="#ff4d2a"/>
+    <text x="740" y="520" fill="#0d0d0d">S3</text>
+
+    <rect x="820" y="490" width="100" height="100" fill="#fafaf8" stroke="#0d0d0d" stroke-width="3"/>
+    <rect x="820" y="510" width="100" height="80" fill="#ff4d2a"/>
+    <text x="870" y="560" fill="#0d0d0d">S4</text>
+
+    <rect x="950" y="490" width="100" height="100" fill="#ff4d2a" stroke="#0d0d0d" stroke-width="3"/>
+    <text x="1000" y="548" fill="#0d0d0d">S5</text>
+  </g>
+  <text x="740" y="650" class="mono" font-size="16" letter-spacing="3" text-anchor="middle" fill="#7d7974">SHARED SKILLS · STANDARDS · ADRs IN EVERY REPO</text>
+
+  <!-- Arrow into platform -->
+  <path d="M1060 540 H1110" stroke="#0d0d0d" stroke-width="3"/>
+  <path d="M1098 528 L1112 540 L1098 552" fill="none" stroke="#0d0d0d" stroke-width="3"/>
+
+  <!-- End: live platform -->
+  <rect x="1132" y="368" width="380" height="360" fill="#0d0d0d"/>
+  <rect x="1120" y="356" width="380" height="360" fill="#ff4d2a" stroke="#0d0d0d" stroke-width="3"/>
+  <text x="1150" y="408" class="mono" font-size="18" letter-spacing="3" fill="#0d0d0d">SHIPPED</text>
+  <text x="1150" y="462" class="display" font-size="38" font-weight="700" fill="#0d0d0d">Live platform</text>
+  <g class="mono" font-size="20" fill="#0d0d0d">
+    <text x="1150" y="530">■ data-hub · OpenShift</text>
+    <text x="1150" y="575">■ gateway · Terraform</text>
+    <text x="1150" y="620">■ first API · in SIT</text>
+    <text x="1150" y="665">■ 3 → 6 developers</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="100" y1="800" x2="1500" y2="800" stroke="#0d0d0d" stroke-width="2"/>
+  <text x="100" y="840" class="mono" font-size="18" letter-spacing="3" fill="#7d7974">JUAN VILLALOBOS · AGENTIC ENGINEER</text>
+  <text x="1500" y="840" class="mono" font-size="18" letter-spacing="3" text-anchor="end" fill="#7d7974">JUANVILLALOBOS.ME</text>
+</svg>

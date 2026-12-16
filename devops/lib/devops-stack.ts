@@ -7,11 +7,18 @@ import * as s3deploy from "aws-cdk-lib/aws-s3-deployment";
 import * as cloudfront from "aws-cdk-lib/aws-cloudfront";
 import * as route53Targets from "aws-cdk-lib/aws-route53-targets";
 
+interface WebsiteStackProps extends cdk.StackProps {
+  domain: string;
+  subdomain: string;
+  distPath: string;
+}
+
 export class DevopsStack extends cdk.Stack {
-  constructor(scope: Construct, id: string, props?: cdk.StackProps) {
+  constructor(scope: Construct, id: string, props: WebsiteStackProps) {
     super(scope, id, props);
-    const domain = "juanvillalobos.me";
-    const subdomain = `www.${domain}`;
+
+    const domain = props.domain;
+    const fullSubdomain = `${props.subdomain}.${domain}`;
 
     // fetch route53 zone
     const zone = route53.HostedZone.fromLookup(this, "zone", {
@@ -21,7 +28,7 @@ export class DevopsStack extends cdk.Stack {
     // this will create a certificate
     const certificate = new acm.Certificate(this, "certificate", {
       domainName: domain,
-      subjectAlternativeNames: [domain, subdomain],
+      subjectAlternativeNames: [domain, fullSubdomain],
       validation: acm.CertificateValidation.fromDns(zone),
     });
 
@@ -29,8 +36,8 @@ export class DevopsStack extends cdk.Stack {
     const viewerCertificate = cloudfront.ViewerCertificate.fromAcmCertificate(
       certificate,
       {
-        aliases: [domain, subdomain],
-      }
+        aliases: [domain, fullSubdomain],
+      },
     );
 
     // bucket where website dist will reside
@@ -65,13 +72,13 @@ export class DevopsStack extends cdk.Stack {
             ],
           },
         ],
-      }
+      },
     );
 
     // s3 construct to deploy the website dist content
     new s3deploy.BucketDeployment(this, "WebsiteDeploy", {
       destinationBucket: bucket,
-      sources: [s3deploy.Source.asset("../dist")],
+      sources: [s3deploy.Source.asset(props.distPath || "../dist")],
       distribution: distro,
       distributionPaths: ["/*"],
       memoryLimit: 512,
@@ -81,15 +88,15 @@ export class DevopsStack extends cdk.Stack {
       zone,
       recordName: domain,
       target: route53.RecordTarget.fromAlias(
-        new route53Targets.CloudFrontTarget(distro)
+        new route53Targets.CloudFrontTarget(distro),
       ),
     });
 
     new route53.ARecord(this, "route53FullUrl", {
       zone,
-      recordName: "www",
+      recordName: props.subdomain || "www",
       target: route53.RecordTarget.fromAlias(
-        new route53Targets.CloudFrontTarget(distro)
+        new route53Targets.CloudFrontTarget(distro),
       ),
     });
   }

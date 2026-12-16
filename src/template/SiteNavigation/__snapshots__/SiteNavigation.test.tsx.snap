@@ -28,7 +28,7 @@ exports[`SiteNavigation > should match snapshot 1`] = `
           <span
             class="logoRole"
           >
-            Engineering Lead
+            Agentic Engineer
           </span>
         </span>
       </a>
@@ -224,7 +224,7 @@ exports[`SiteNavigation > should match snapshot 1`] = `
             Location
           </span>
           <span>
-            San Francisco, CA
+            San Francisco Bay Area
           </span>
         </div>
       </div>

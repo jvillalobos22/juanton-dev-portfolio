@@ -72,6 +72,12 @@ const PostPage = async ({ params }: IPostProps) => {
             </span>
             <span className={styles.metaDot}>·</span>
             <span className={styles.metaAuthor}>By {data.author}</span>
+            {data.caseStudy && (
+              <>
+                <span className={styles.metaDot}>·</span>
+                <span className={styles.metaType}>Case Study</span>
+              </>
+            )}
           </div>
 
           {/* Title */}
@@ -87,6 +93,40 @@ const PostPage = async ({ params }: IPostProps) => {
           </div>
         </div>
       </header>
+
+      {/* Case Study At a Glance */}
+      {data.caseStudy && (
+        <section className={styles.glance} aria-label="Case study at a glance">
+          <div className={styles.glanceInner}>
+            <dl className={styles.glanceFacts}>
+              <div className={styles.glanceFact}>
+                <dt>Role</dt>
+                <dd>{data.caseStudy.role}</dd>
+              </div>
+              <div className={styles.glanceFact}>
+                <dt>Team</dt>
+                <dd>{data.caseStudy.team}</dd>
+              </div>
+              <div className={styles.glanceFact}>
+                <dt>Timeline</dt>
+                <dd>{data.caseStudy.timeline}</dd>
+              </div>
+              <div className={styles.glanceFact}>
+                <dt>Stack</dt>
+                <dd>{data.caseStudy.stack}</dd>
+              </div>
+            </dl>
+            <ul className={styles.glanceResults}>
+              {data.caseStudy.results.map((result) => (
+                <li key={result.label} className={styles.glanceResult}>
+                  <span className={styles.glanceValue}>{result.value}</span>
+                  <span className={styles.glanceLabel}>{result.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Featured Image */}
       {data.banner && (
@@ -116,7 +156,7 @@ const PostPage = async ({ params }: IPostProps) => {
             <div className={styles.authorInfo}>
               <span className={styles.authorLabel}>Written by</span>
               <span className={styles.authorName}>{data.author}</span>
-              <span className={styles.authorRole}>Full-Stack Developer</span>
+              <span className={styles.authorRole}>Agentic Engineer</span>
             </div>
           </div>
 
@@ -124,7 +164,7 @@ const PostPage = async ({ params }: IPostProps) => {
             <span className={styles.shareLabel}>Share this article</span>
             <div className={styles.shareLinks}>
               <a
-                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(data.title)}&url=${encodeURIComponent(`https://juanton.dev/blog/${slug}`)}`}
+                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(data.title)}&url=${encodeURIComponent(`https://www.juanvillalobos.me/blog/${slug}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.shareLink}
@@ -140,7 +180,7 @@ const PostPage = async ({ params }: IPostProps) => {
                 </svg>
               </a>
               <a
-                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://juanton.dev/blog/${slug}`)}`}
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://www.juanvillalobos.me/blog/${slug}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.shareLink}

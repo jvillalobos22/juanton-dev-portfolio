@@ -10,17 +10,17 @@ tags:
   - Storybook
   - Design Systems
   - Healthcare
-summary: Multi-tenant healthcare platform serving 50,000+ providers managing $120M+ in annual Medi-Cal claims and reimbursements.
+summary: Multi-tenant healthcare platform serving 50,000+ providers managing $120B+ in annual Medi-Cal claims and reimbursements.
 banner: medi-cal-provider-portal.png
 ---
 
 # Medi-Cal Provider Portal
 
-Led frontend architecture and design systems for California's modernized Medi-Cal provider portal, a multi-tenant healthcare platform serving 50,000+ healthcare providers managing $120M+ in annual claims and reimbursements.
+Led frontend architecture and design systems for California's modernized Medi-Cal provider portal, a multi-tenant healthcare platform serving 50,000+ healthcare providers managing $120B+ in annual claims and reimbursements.
 
 ## Role
 
-Software Engineering Lead / Frontend Technical Lead (October 2022 - Present)
+Software Engineering Lead / Frontend Technical Lead (October 2022 – 2026)
 
 ## The Challenge
 
@@ -34,6 +34,7 @@ California's Department of Health Care Services needed to modernize their legacy
 - **Organization-wide impact** — Standards adopted across all squads (40+ engineers)
 - **Performance optimization** — 40% reduction in initial load time
 - **Testing coverage** — Improved from 40% to 85%
+- **Unified component system** — Shared design system and NPM component library became the UI foundation across Provider Portal page sets, with an audit-and-migrate plan that cleared tech debt and kept going after I handed the squad to a new lead
 
 ## Technical Implementation
 

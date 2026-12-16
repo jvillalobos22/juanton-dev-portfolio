@@ -2,10 +2,16 @@
    HOME PAGE - NEO-BRUTALIST EDITORIAL
    ============================================ */
 
+/* Classic scroll by default: the document scrolls normally. */
 .page {
+  position: relative;
+}
+
+/* Feature flag sectionSnapScroll: .page becomes the scroller and
+   useSectionScroll moves section to section on desktop. */
+.snapScroll {
   height: 100vh;
   overflow-y: scroll;
-  scroll-snap-type: y mandatory;
 
   /* Hide scrollbar but keep functionality */
   scrollbar-width: none;
@@ -18,7 +24,6 @@
   @media (max-width: 768px) {
     height: auto;
     overflow-y: visible;
-    scroll-snap-type: none;
     scrollbar-width: auto;
     -ms-overflow-style: auto;
 
@@ -76,19 +81,18 @@
    ============================================ */
 
 .hero {
-  height: 100vh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  min-height: 100vh;
   display: flex;
-  align-items: center;
-  padding: 8rem 2rem 4rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3rem;
+  /* Extra right padding keeps the fixed section dots clear of the diagram */
+  padding: 7rem 4.5rem 2.5rem 2rem;
   position: relative;
   overflow: hidden;
 
   @media (max-width: 768px) {
-    height: auto;
-    scroll-snap-align: none;
-    scroll-snap-stop: normal;
+    min-height: auto;
     padding: 7rem 1.5rem 3rem;
   }
 }
@@ -98,13 +102,13 @@
   max-width: 1400px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 4rem;
   align-items: center;
   position: relative;
 
   @media (max-width: 1024px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
   }
 }
@@ -114,20 +118,10 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 1rem;
   padding: 0.625rem 1rem;
   background: var(--stone);
   border: 1px solid var(--border);
   width: fit-content;
-  margin-left: auto;
-
-  @media (max-width: 1024px) {
-    margin-left: 0;
-  }
-
-  @media (max-width: 768px) {
-    display: none;
-  }
 }
 
 .locationIcon {
@@ -183,7 +177,7 @@
 
 .heroLine {
   display: block;
-  font-size: clamp(3rem, 8vw, 6rem);
+  font-size: clamp(2.75rem, 6.5vw, 5.25rem);
 }
 
 .heroSubtitle {
@@ -191,7 +185,7 @@
   font-size: clamp(1rem, 2vw, 1.25rem);
   line-height: 1.7;
   color: var(--graphite);
-  max-width: 500px;
+  max-width: 520px;
   margin-bottom: 0;
 
   @media (prefers-color-scheme: dark) {
@@ -199,60 +193,88 @@
   }
 }
 
-/* Hero Image */
-.heroImage {
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.heroPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.5rem;
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  color: #0d0d0d;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: #0d0d0d;
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--foreground);
+
+    svg {
+      transform: translateX(3px);
+    }
+  }
+
+  svg {
+    transition: transform 0.2s ease;
+  }
+}
+
+.heroSecondary {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--foreground);
+  padding-bottom: 0.125rem;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+/* Hero Visual */
+.heroVisual {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  gap: 1.5rem;
   animation: fadeInUp 0.8s ease 0.2s forwards;
   opacity: 0;
 
   @media (max-width: 1024px) {
     align-items: flex-start;
-    order: -1;
   }
 }
 
-.heroImageFrame {
-  position: relative;
+.heroVisualMeta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.5rem;
   width: 100%;
-  max-width: 400px;
-  aspect-ratio: 1;
-  background: var(--stone);
-  overflow: hidden;
+  max-width: 600px;
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 2px solid var(--foreground);
-    z-index: 2;
+  @media (max-width: 1024px) {
+    justify-content: flex-start;
   }
 
-  &::after {
-    content: "";
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    right: -8px;
-    bottom: -8px;
-    border: 2px solid var(--foreground);
-    z-index: -1;
-  }
-
-  @media (max-width: 768px) {
-    max-width: 280px;
-  }
-}
-
-.heroPhoto {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: filter 0.4s ease;
-
-  &:hover {
-    filter: grayscale(0%) contrast(1);
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
   }
 }
 
@@ -260,7 +282,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  margin-top: 1.5rem;
   text-align: right;
 
   @media (max-width: 1024px) {
@@ -282,87 +303,82 @@
   font-weight: 500;
 }
 
-/* Scroll Button */
-.scrollButton {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
+/* Proof Strip */
+.proofStrip {
+  list-style: none;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 2px solid var(--foreground);
+  border-bottom: 2px solid var(--foreground);
+  animation: fadeInUp 0.8s ease 0.4s forwards;
+  opacity: 0;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.proofItem {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background: transparent;
-  border: 2px solid var(--foreground);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  animation:
-    fadeInBounce 0.8s ease forwards,
-    gentleBounce 2s ease-in-out 1s infinite;
+  gap: 0.25rem;
+  padding: 1.25rem 1.5rem;
+  border-right: 1px solid var(--border);
 
-  &:hover {
-    background: var(--foreground);
-    color: var(--background);
-    transform: translateX(-50%) translateY(-4px);
-    box-shadow: 0 4px 0 var(--accent);
+  &:last-child {
+    border-right: none;
+  }
 
-    .scrollButtonIcon {
-      animation: none;
-      transform: translateY(2px);
+  @media (max-width: 1024px) {
+    &:nth-child(2n) {
+      border-right: none;
+    }
+
+    &:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--border);
     }
   }
 
-  &:active {
-    transform: translateX(-50%) translateY(0);
-    box-shadow: none;
-  }
+  @media (max-width: 480px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
 
-  @media (max-width: 768px) {
-    display: none;
+    &:last-child {
+      border-bottom: none;
+    }
   }
 }
 
-.scrollButtonText {
+.proofValue {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.proofLabel {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.proofNote {
   font-family: var(--font-mono);
   font-size: 0.625rem;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-}
-
-.scrollButtonIcon {
-  animation: arrowBounce 1.5s ease-in-out infinite;
-}
-
-@keyframes fadeInBounce {
-  0% {
-    opacity: 0;
-    transform: translateX(-50%) translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-}
-
-@keyframes gentleBounce {
-  0%,
-  100% {
-    transform: translateX(-50%) translateY(0);
-  }
-  50% {
-    transform: translateX(-50%) translateY(-6px);
-  }
-}
-
-@keyframes arrowBounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(4px);
-  }
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  line-height: 1.4;
 }
 
 /* ============================================
@@ -370,18 +386,16 @@
    ============================================ */
 
 .about {
-  height: 100vh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  /* min-height, not height: long content grows the section and stays
+     reachable; useSectionScroll scrolls through it before moving on */
+  min-height: 100vh;
   display: flex;
   align-items: center;
   padding: 2rem;
   border-top: 1px solid var(--border);
 
   @media (max-width: 768px) {
-    height: auto;
-    scroll-snap-align: none;
-    scroll-snap-stop: normal;
+    min-height: auto;
     padding: 4rem 1.5rem;
   }
 }
@@ -485,9 +499,9 @@
    ============================================ */
 
 .work {
-  height: 100vh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  /* min-height, not height: long content grows the section and stays
+     reachable; useSectionScroll scrolls through it before moving on */
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -495,9 +509,7 @@
   background: var(--stone);
 
   @media (max-width: 768px) {
-    height: auto;
-    scroll-snap-align: none;
-    scroll-snap-stop: normal;
+    min-height: auto;
     padding: 4rem 1.5rem;
   }
 }
@@ -665,13 +677,329 @@
 }
 
 /* ============================================
+   HOW I WORK SECTION
+   ============================================ */
+
+.howIWork {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 4.5rem 5rem 2rem;
+  background: var(--foreground);
+  color: var(--background);
+
+  .sectionTitle {
+    color: var(--stone);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    background: var(--stone);
+    color: var(--foreground);
+
+    .sectionTitle {
+      color: var(--muted);
+    }
+  }
+
+  @media (max-width: 768px) {
+    min-height: auto;
+    padding: 4rem 1.5rem;
+  }
+}
+
+.howInner {
+  max-width: 1400px;
+  width: 100%;
+}
+
+.howHeader {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1rem 4rem;
+  margin-bottom: 2.5rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.howHeading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: inherit;
+}
+
+.howIntro {
+  grid-column: 2;
+  max-width: 760px;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  margin: 0;
+  opacity: 0.8;
+
+  @media (max-width: 768px) {
+    grid-column: 1;
+  }
+}
+
+.flow {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  counter-reset: flow;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flowStep {
+  position: relative;
+  padding: 1.25rem 1.5rem 1.25rem 0;
+  border-top: 2px solid currentColor;
+
+  /* Arrow connector between steps */
+  &:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    top: -0.85rem;
+    right: 1rem;
+    padding: 0 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--accent);
+    background: var(--foreground);
+
+    @media (prefers-color-scheme: dark) {
+      background: var(--stone);
+    }
+
+    @media (max-width: 1024px) {
+      display: none;
+    }
+  }
+}
+
+.flowNum {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.flowName {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: inherit;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.flowDesc {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  margin: 0;
+  opacity: 0.75;
+}
+
+.lightFlow {
+  margin: 1.5rem 0 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+}
+
+.howFooter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: end;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.beliefs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.belief {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+}
+
+.repoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 2px dashed currentColor;
+
+  .workLink {
+    color: inherit;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.repoNote {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+
+/* ============================================
+   FLAGSHIP CASE STUDY CARD
+   ============================================ */
+
+.featuredCard {
+  grid-column: span 2;
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+  box-shadow: 6px 6px 0 var(--accent);
+
+  .workCardDesc {
+    color: inherit;
+    opacity: 0.8;
+    font-size: 0.875rem;
+  }
+
+  .workCardTag {
+    border-color: currentColor;
+    color: inherit;
+    opacity: 0.8;
+  }
+
+  &:hover {
+    color: var(--background);
+    box-shadow: 10px 10px 0 var(--accent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    background: var(--stone);
+    color: var(--foreground);
+    border-color: var(--accent);
+
+    &:hover {
+      color: var(--foreground);
+    }
+  }
+
+  @media (max-width: 640px) {
+    grid-column: span 1;
+  }
+}
+
+.featuredContent {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.featuredLabel {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.25rem 0.625rem;
+  background: var(--accent);
+  color: #0d0d0d;
+  margin-bottom: 1.25rem;
+}
+
+.featuredTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: inherit;
+  margin-bottom: 0.75rem;
+}
+
+.featuredResults {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: auto 0 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid currentColor;
+}
+
+.featuredResult {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.featuredResultValue {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.featuredResultLabel {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+
+.builtWith {
+  margin: 3rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+
+  a {
+    color: var(--foreground);
+    border-bottom: 1px solid var(--accent);
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+/* ============================================
    BLOG SECTION
    ============================================ */
 
 .blog {
-  height: 100vh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  /* min-height, not height: long content grows the section and stays
+     reachable; useSectionScroll scrolls through it before moving on */
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -679,9 +1007,7 @@
   border-top: 1px solid var(--border);
 
   @media (max-width: 768px) {
-    height: auto;
-    scroll-snap-align: none;
-    scroll-snap-stop: normal;
+    min-height: auto;
     padding: 4rem 1.5rem;
   }
 }
@@ -789,9 +1115,9 @@
    ============================================ */
 
 .contact {
-  height: 100vh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  /* min-height, not height: long content grows the section and stays
+     reachable; useSectionScroll scrolls through it before moving on */
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -799,9 +1125,7 @@
   background: var(--stone);
 
   @media (max-width: 768px) {
-    height: auto;
-    scroll-snap-align: none;
-    scroll-snap-stop: normal;
+    min-height: auto;
     padding: 4rem 1.5rem;
   }
 }
