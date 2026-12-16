@@ -55,6 +55,21 @@ export class DevopsStack extends cdk.Stack {
       autoDeleteObjects: true,
     });
 
+    // next export writes /about as about.html; map clean URLs to those files
+    const cleanUrls = new cloudfront.Function(this, "CleanUrlsFunction", {
+      runtime: cloudfront.FunctionRuntime.JS_2_0,
+      comment: "Rewrite extensionless paths to their exported .html file",
+      code: cloudfront.FunctionCode.fromInline(`
+function handler(event) {
+  var request = event.request;
+  var uri = request.uri;
+  if (uri !== "/" && uri.split("/").pop().indexOf(".") === -1) {
+    request.uri = uri.replace(/\\/+$/, "") + ".html";
+  }
+  return request;
+}`),
+    });
+
     const distro = new cloudfront.CloudFrontWebDistribution(
       this,
       "WebsiteCloudfrontDist",
@@ -68,8 +83,23 @@ export class DevopsStack extends cdk.Stack {
             behaviors: [
               {
                 isDefaultBehavior: true,
+                functionAssociations: [
+                  {
+                    function: cleanUrls,
+                    eventType: cloudfront.FunctionEventType.VIEWER_REQUEST,
+                  },
+                ],
               },
             ],
+          },
+        ],
+        // S3 answers 403 for missing keys; serve the site's 404 page instead
+        errorConfigurations: [
+          {
+            errorCode: 403,
+            responseCode: 404,
+            responsePagePath: "/404.html",
+            errorCachingMinTtl: 60,
           },
         ],
       },
@@ -78,7 +108,11 @@ export class DevopsStack extends cdk.Stack {
     // s3 construct to deploy the website dist content
     new s3deploy.BucketDeployment(this, "WebsiteDeploy", {
       destinationBucket: bucket,
-      sources: [s3deploy.Source.asset(props.distPath || "../dist")],
+      sources: [
+        s3deploy.Source.asset(props.distPath || "../dist", {
+          exclude: [".DS_Store"],
+        }),
+      ],
       distribution: distro,
       distributionPaths: ["/*"],
       memoryLimit: 512,
